@@ -1,4 +1,4 @@
-# AmLichBar
+# MoonBar
 
 App macOS hiển thị lịch âm Việt Nam ngay trên menu bar.
 
