@@ -27,6 +27,7 @@ A Swift package with no Xcode project; the Makefile wraps the executable and `In
 - `LunarDate` converts a date to its lunar day and month and formats the labels. `MonthGrid` lays out the six-week month. `Reminder.upcoming` works out which notifications to send. None of them depend on UI, so they hold the logic worth testing.
 - `AppDelegate` owns the `NSStatusItem` and the popover. It refreshes the title and the reminders when the day, system clock, or time zone changes; there is no polling timer. It creates a new `PopoverView` on each open, so the calendar always starts on the current month.
 - `ReminderStore` holds the notification settings and saves them to `UserDefaults`. Any change makes `ReminderScheduler` replace all pending notifications with a year of one-off ones, so they arrive even when the app is not running. macOS cannot repeat a notification on a lunar date.
+- `LoginItem` wraps `SMAppService`. It stores nothing itself, because the user can also change the login item in System Settings.
 
 Do not use `@State` in SwiftUI views: since the macOS 27 SDK it is a macro whose plugin ships only with Xcode, so it breaks builds that use Command Line Tools. Keep view state in an `@Observable` class, as `PopoverState` does.
 

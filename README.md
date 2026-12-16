@@ -10,12 +10,19 @@ Click the date to open a month calendar. Each day shows the solar date with the 
 
 MoonBar can also notify you before the 1st and 15th lunar days. Choose "Settings" in the calendar to turn on reminders 1 day before, 2 days before, or both, and to set the time. The default is 1 day before at 9:00.
 
-## Requirements
+To start MoonBar when you log in, turn on "Open at login" in the same place.
 
-- macOS 26 or later
-- Xcode or Command Line Tools with Swift 6.2 or later, to build from source
+## Install
+
+MoonBar requires macOS 26 or later and runs on Apple silicon and Intel Macs.
+
+1. Download the DMG from the [latest release](https://github.com/cuongnm63/MoonBar/releases/latest).
+2. Open it and drag MoonBar to Applications.
+3. Open MoonBar. The app is not notarized by Apple, so macOS blocks it the first time. Allow it in System Settings > Privacy & Security > "Open Anyway".
 
 ## Build and run
+
+Building requires Xcode or Command Line Tools with Swift 6.2 or later.
 
 ```bash
 make run
@@ -29,7 +36,7 @@ This builds `build/MoonBar.app` and opens it. To quit, click the date in the men
 make dmg
 ```
 
-This creates `build/MoonBar-<version>.dmg` for Apple silicon and Intel Macs. The app is signed ad hoc, not notarized by Apple. On another Mac, macOS blocks it on first launch; allow it in System Settings > Privacy & Security > "Open Anyway".
+This creates `build/MoonBar-<version>.dmg`. The app is signed ad hoc.
 
 ## License
 

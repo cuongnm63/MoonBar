@@ -1,7 +1,9 @@
+import ServiceManagement
 import SwiftUI
 
 struct SettingsView: View {
-    @Bindable var store: ReminderStore
+    let store: ReminderStore
+    let loginItem: LoginItem
     let onDone: () -> Void
 
     var body: some View {
@@ -29,6 +31,21 @@ struct SettingsView: View {
                     "Open Notification Settings",
                     destination: URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension")!
                 )
+            }
+
+            Divider()
+
+            Toggle("Open at login", isOn: Binding { loginItem.isEnabled } set: { loginItem.setEnabled($0) })
+            if loginItem.needsApproval {
+                Text("Allow MoonBar in Login Items to finish turning this on.")
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("Open Login Items Settings") { SMAppService.openSystemSettingsLoginItems() }
+                    .buttonStyle(.link)
+            } else if let error = loginItem.error {
+                Text(error)
+                    .foregroundStyle(.red)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .frame(width: 278, alignment: .leading)

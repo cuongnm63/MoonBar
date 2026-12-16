@@ -36,7 +36,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let button = statusItem.button else { return }
 
         // A new view each time, so it opens on the current month
-        let view = PopoverView(today: .now, calendar: .moonBar, state: PopoverState(), reminders: reminders)
+        let view = PopoverView(
+            today: .now, calendar: .moonBar, state: PopoverState(), reminders: reminders, loginItem: LoginItem())
         let host = NSHostingController(rootView: view)
         popover.contentViewController = host
         // Without a size up front, the popover grows upward after opening and covers the menu bar

@@ -12,11 +12,12 @@ struct PopoverView: View {
     let calendar: Calendar
     let state: PopoverState
     let reminders: ReminderStore
+    let loginItem: LoginItem
 
     var body: some View {
         Group {
             if state.showsSettings {
-                SettingsView(store: reminders) { state.showsSettings = false }
+                SettingsView(store: reminders, loginItem: loginItem) { state.showsSettings = false }
             } else {
                 MonthView(today: today, calendar: calendar, state: state)
             }
