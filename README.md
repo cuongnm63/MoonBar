@@ -1,9 +1,9 @@
 # MoonBar
 
-App macOS hiển thị lịch âm Việt Nam ngay trên menu bar.
+A macOS app that shows the Vietnamese lunar calendar right in the menu bar.
 
-> Dự án mới khởi tạo, chưa có bản chạy được.
+> This project has just started. There is no working build yet.
 
-## Giấy phép
+## License
 
 [MIT](LICENSE)
